@@ -1,0 +1,15 @@
+<Project>
+  <!-- Пути к игре. Переопределяется: dotnet build -p:TLDDir=...\ -->
+  <PropertyGroup>
+    <TLDDir Condition="'$(TLDDir)' == ''">E:\Games\steamapps\common\TheLongDark\</TLDDir>
+    <MelonDir>$(TLDDir)MelonLoader\</MelonDir>
+    <Il2CppDir>$(MelonDir)Il2CppAssemblies\</Il2CppDir>
+    <ModsDir>$(TLDDir)Mods\</ModsDir>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Authors>STRELOK</Authors>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+</Project>
