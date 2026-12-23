@@ -56,13 +56,13 @@ New recipes are added to the game (available on all difficulties):
 ## Installation
 
 1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.4** (IL2CPP) installed for The Long Dark.
-2. Download the ready-made `Purgatory.dll` — it is in the root of this repository, next to the README.
+2. Download the ready-made `Purgatory.dll` from the [Releases](https://github.com/StrelokOfficial/Purgatory/releases) section — the file is attached to release `v0.1.0` (under “Assets”).
 3. Put the file into the `Mods` folder inside the game folder (the game must be closed).
 4. Launch the game. `MelonLoader/Latest.log` should contain the line `ЧИСТИЛИЩЕ загружено` (the log message is in Russian). The mod unpacks its own assets into `Mods\Purgatory` by itself.
 
 ## Building from source (for developers)
 
-This section is only needed if you modify the code yourself. To play, just download the ready-made `Purgatory.dll` from the repository root.
+This section is only needed if you modify the code yourself. To play, just download the ready-made `Purgatory.dll` from the [Releases](https://github.com/StrelokOfficial/Purgatory/releases) section.
 
 You will need the .NET 6 SDK and The Long Dark installed with MelonLoader 0.7.4. In the project folder, run in PowerShell:
 
@@ -72,7 +72,7 @@ dotnet build src/Purgatory -c Release -p:TLDDir="C:\path\to\TheLongDark\"
 
 Set `TLDDir` to your game folder; the trailing backslash is required. The built `Purgatory.dll` will appear in `src/Purgatory/bin/Release/net6.0/` — copy it to the game's `Mods` folder, the same as the ready-made one.
 
-The build also embeds the mod's assets into the dll: a Unity bundle of the items and three `Resources\*.bin` files (sleeve, mitten and shirt-sleeve data). They are not included in this repository, so the mod cannot be built from these sources alone — `dotnet build` will not find the bundle files. The ready-made `Purgatory.dll` in the root already contains the assets.
+The build also embeds the mod's assets into the dll: a Unity bundle of the items and three `Resources\*.bin` files (sleeve, mitten and shirt-sleeve data). They are not included in this repository, so the mod cannot be built from these sources alone — `dotnet build` will not find the bundle files. The ready-made `Purgatory.dll` from the release already contains the assets.
 
 ## Repository contents
 
