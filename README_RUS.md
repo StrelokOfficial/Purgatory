@@ -77,10 +77,9 @@ dotnet build src/Purgatory -c Release -p:TLDDir="C:\путь\к\TheLongDark\"
 ## Что в репозитории
 
 - `src/Purgatory` — исходный код мода: 48 файлов `.cs` и `Purgatory.csproj`.
-- `Purgatory.dll` — готовая собранная версия мода (кладётся в `Mods` игры).
 - `README_RUS.md` — это описание на русском.
 - `README_EN.md` — то же описание на английском.
 - `Directory.Build.props` — общие настройки сборки: путь к игре по умолчанию, `net6.0`.
 - `.gitignore` — что git не берёт в репозиторий: папки сборки `bin/`, `obj/`, настройки Visual Studio `.vs/` и `*.user`.
 
-Больше ничего: ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.
+Готовая `Purgatory.dll` лежит не в репозитории, а в разделе [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.0`. В публичном репозитории только исходники и README: ни DLL, ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.

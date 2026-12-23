@@ -77,10 +77,9 @@ The build also embeds the mod's assets into the dll: a Unity bundle of the items
 ## Repository contents
 
 - `src/Purgatory` — mod source code: 48 `.cs` files and `Purgatory.csproj`.
-- `Purgatory.dll` — ready-built mod (put into the game's `Mods` folder).
 - `README_RUS.md` — this description in Russian.
 - `README_EN.md` — this description in English.
 - `Directory.Build.props` — shared build settings: default game path, `net6.0`.
 - `.gitignore` — what git does not put into the repository: build folders `bin/`, `obj/`, Visual Studio settings `.vs/` and `*.user`.
 
-Nothing else: no game assemblies, no game assets, no logs, no development notes.
+The ready-made `Purgatory.dll` is not stored in the repository; download it from [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — the file is attached to release `v0.1.0`. The public repository contains only source code and READMEs: no DLL, no game assemblies, no game assets, no logs, no development notes.
