@@ -56,7 +56,7 @@
 ## Установка
 
 1. Нужен [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP), установленный для The Long Dark.
-2. Скачай готовый `Purgatory.dll` из раздела [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.1` (в разделе «Assets»).
+2. Скачай готовый `Purgatory.dll` из раздела [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.2` (в разделе «Assets»).
 3. Положи файл в папку `Mods` внутри папки игры (игра при этом должна быть закрыта).
 4. Запусти игру. В `MelonLoader/Latest.log` должна появиться строка `ЧИСТИЛИЩЕ загружено`. Свои ассеты мод сам распакует в `Mods\Purgatory`.
 
@@ -82,4 +82,4 @@ dotnet build src/Purgatory -c Release -p:TLDDir="C:\путь\к\TheLongDark\"
 - `Directory.Build.props` — общие настройки сборки: путь к игре по умолчанию, `net6.0`.
 - `.gitignore` — что git не берёт в репозиторий: папки сборки `bin/`, `obj/`, настройки Visual Studio `.vs/` и `*.user`.
 
-Готовая `Purgatory.dll` лежит не в репозитории, а в разделе [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.1`. В публичном репозитории только исходники и README: ни DLL, ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.
+Готовая `Purgatory.dll` лежит не в репозитории, а в разделе [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.2`. В публичном репозитории только исходники и README: ни DLL, ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.

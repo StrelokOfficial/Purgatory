@@ -121,6 +121,18 @@ static class NoSpawn
         if (s_Logged.Add(key)) PurgatoryMod.Log.Msg(line);
     }
 
+    /// <summary>Идёт `Panel_BodyHarvest.SpawnHideAndGutsAfterQuarter`: игра сама создаёт шкуру и кишки на земле.
+    /// Это добыча игрока, а не мировой спавн: помечаем её флагом владения `m_HasBeenOwnedByPlayer` (игра сохраняет
+    /// его в сейве), чтобы и после выхода из локации/загрузки правило её не удаляло.</summary>
+    static int s_Quartering;
+
+    /// <summary>Вещи, созданные четвертованием в текущей сцене (instance id): их не трогает ни очередь, ни обход.</summary>
+    static readonly HashSet<int> s_QuarterDrops = new();
+
+    /// <summary>Ссылки на свежие добычи четвертования до конца метода: в `Postfix` ещё раз ставим флаг владения —
+    /// на случай, если игра внутри метода сбрасывает флаги созданной вещи.</summary>
+    static readonly List<GearItem> s_QuarterItems = new();
+
     /// <summary>Таблицы лута (контейнеры, тайники, трупы, прибой): вещь не выпадает, её вес достаётся остальным.</summary>
     [HarmonyPatch(typeof(LootTableData), nameof(LootTableData.ShouldFilterOutPrefab))]
     static class Table
@@ -277,6 +289,8 @@ static class NoSpawn
             s_Scene = scene;
             s_Sweeps = 0;
             s_NextSweep = Time.unscaledTime + 3f; // дать игре загрузить сцену и восстановить инвентарь
+            s_QuarterDrops.Clear(); // старые instance id — из прошлой сцены; сохранённые добычи несут флаг владения
+            s_QuarterItems.Clear();
             AbortSweep();
             return;
         }
@@ -355,6 +369,28 @@ static class NoSpawn
         if (n > 0) PurgatoryMod.Log.Msg($"ЧИСТИЛИЩЕ: из раскладчика {s.name} убрано еды {n}");
     }
 
+    /// <summary>Четвертование туши: `SpawnHideAndGutsAfterQuarter` создаёт шкуру и кишки через `Object.Instantiate`
+    /// (внутри синхронно проходит `GearItem.Awake`). Пока метод идёт, `Placed` помечает такие вещи своими, а `Postfix`
+    /// ставит им постоянный флаг владения. Приём как у окон торговца в `GearWorld` плюс сохранённый признак.</summary>
+    [HarmonyPatch(typeof(Panel_BodyHarvest), "SpawnHideAndGutsAfterQuarter")]
+    static class QuarterDrops
+    {
+        static void Prefix() => s_Quartering++;
+        static void Finalizer() => s_Quartering--;
+
+        static void Postfix()
+        {
+            for (int i = 0; i < s_QuarterItems.Count; i++)
+            {
+                var gi = s_QuarterItems[i];
+                if (gi == null) continue;
+                try { gi.m_HasBeenOwnedByPlayer = true; }
+                catch (Exception ex) { PurgatoryMod.Log.Warning("ЧИСТИЛИЩЕ: флаг добычи четвертования: " + ex.Message); }
+            }
+            s_QuarterItems.Clear();
+        }
+    }
+
     /// <summary>Страховка для «на земле»: любая созданная вещь проверяется на следующем кадре — к этому времени
     /// игра уже положила в инвентарь то, что выдала игроку (стартовый набор, крафт, консоль, торговец).
     /// Так ловятся и вещи, разложенные по локациям без раскладчика.</summary>
@@ -370,6 +406,18 @@ static class NoSpawn
                 // Заготовка из бандла — не вещь в мире: у неё нет сцены.
                 if (go == null || string.IsNullOrEmpty(go.scene.name)) return;
                 if (!IsBanned(__instance.name)) return;
+                // Шкура и кишки из четвертования — добыча игрока: свой постоянный флаг владения (его игра пишет в сейв),
+                // не ставим в очередь и запоминаем, чтобы обход не убрал в этом заходе.
+                if (s_Quartering > 0)
+                {
+                    __instance.m_HasBeenOwnedByPlayer = true;
+                    if (s_QuarterDrops.Add(__instance.GetInstanceID()))
+                    {
+                        s_QuarterItems.Add(__instance);
+                        PurgatoryMod.Log.Msg($"ЧИСТИЛИЩЕ: добыча четвертования оставлена на земле ({Clean(__instance.name)})");
+                    }
+                    return;
+                }
                 PendingGear.Add(__instance, "spawn");
             }
             catch (Exception ex) { PurgatoryMod.Log.Warning("ЧИСТИЛИЩЕ: еда на земле (постановка): " + ex.Message); }
@@ -415,6 +463,8 @@ static class NoSpawn
         try
         {
             if (gi == null) return;
+            // Добыча четвертования (шкура, кишки) в этом заходе: создана игрой для игрока, а не спавн мира.
+            if (s_QuarterDrops.Contains(gi.GetInstanceID())) return;
             // Торговец — исключение: идёт сделка, вещь в ящике или торговец сам её положил.
             if (GearWorld.InTraderWindow || GearWorld.TakeAllowed(gi) || GearWorld.InTraderBox(gi)) return;
             // Сырую рыбу выносит прибой — его россыпь и его контейнеры: там она остаётся.
@@ -427,6 +477,7 @@ static class NoSpawn
                 return;
             }
             // Своё и выданное игроку не трогаем: крафт, консоль, стартовый набор, вещи из инвентаря.
+            // Сюда же попадает сохранённая добыча четвертования: у неё с 25.12 стоит наш флаг владения.
             if (gi.m_InPlayerInventory || gi.m_BeenInPlayerInventory || gi.m_HasBeenOwnedByPlayer) return;
             // Готовится и вялится — действие игрока: из горшка, сковороды и сушилки не забираем
             // (проверка раньше контейнера: посуда тоже может лежать в контейнере).

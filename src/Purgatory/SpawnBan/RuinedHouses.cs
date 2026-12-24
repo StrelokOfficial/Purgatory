@@ -124,15 +124,19 @@ static class RuinedHouses
         static void Postfix(RandomSpawnObject __instance) => Process(__instance);
     }
 
-    /// <summary>На типе Interloper игра сама выключает два целых дома в CoastalRegion (`DisableObjectForXPMode`,
-    /// режимы 9 и 18): LakeCabinD и FishingCabinD — их интерьеры грузятся из `m_SceneToLoad` у
-    /// `Art/Structure_Group/.../STRSPAWN_LakeCabinD_Prefab`. Сгоревшие копии в `Nightmare_burnt` наше правило
-    /// гасит, поэтому без возврата целых на их месте остаётся пусто (STRELOK, 24.12: «исчезли полностью»).</summary>
-    static bool KeepWholeCabin(DisableObjectForXPMode d)
+    /// <summary>На типе Interloper игра сама выключает целые дома в CoastalRegion (`DisableObjectForXPMode`,
+    /// режимы 9 и 18): два `STRSPAWN_LakeCabinD_Prefab` (интерьеры `LakeCabinD`/`FishingCabinD`) и статический
+    /// `STRSPAWN_HouseExteriorE_Prefab` (дом `CoastalHouseE`, узел (941.6, 48.2, 502.9), вход — триггер
+    /// (944.4, 49.5, 504.0); 25.12 STRELOK: на «Сталкере» дом есть, на нашем исчез). Сгоревшие копии в `Nightmare_burnt`
+    /// наше правило гасит, поэтому без возврата целых на их месте остаётся пусто (STRELOK, 24.12: «исчезли полностью»).
+    /// Остальные `DisableObjectForXPMode` (лут, снег, маркеры, `PreHarvest`) не трогаем.</summary>
+    static bool KeepWholeHouse(DisableObjectForXPMode d)
     {
         if (d == null || !InMode) return false;
         var go = d.gameObject;
-        if (go == null || go.name != "STRSPAWN_LakeCabinD_Prefab") return false;
+        if (go == null) return false;
+        var name = go.name;
+        if (name != "STRSPAWN_LakeCabinD_Prefab" && name != "STRSPAWN_HouseExteriorE_Prefab") return false;
         var scene = go.scene.name;
         if (string.IsNullOrEmpty(scene) || !scene.StartsWith("CoastalRegion", StringComparison.Ordinal)) return false;
         var path = PathOf(d.transform);
@@ -145,7 +149,7 @@ static class RuinedHouses
     {
         static bool Prefix(DisableObjectForXPMode __instance, ref bool __result)
         {
-            if (!KeepWholeCabin(__instance)) return true;
+            if (!KeepWholeHouse(__instance)) return true;
             __result = false;
             return false;
         }
