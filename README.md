@@ -55,8 +55,8 @@
 
 ## Установка
 
-1. Нужен [MelonLoader](https://melonwiki.xyz/) **0.7.4** (IL2CPP), установленный для The Long Dark.
-2. Скачай готовый `Purgatory.dll` из раздела [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.0` (в разделе «Assets»).
+1. Нужен [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP), установленный для The Long Dark.
+2. Скачай готовый `Purgatory.dll` из раздела [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.1` (в разделе «Assets»).
 3. Положи файл в папку `Mods` внутри папки игры (игра при этом должна быть закрыта).
 4. Запусти игру. В `MelonLoader/Latest.log` должна появиться строка `ЧИСТИЛИЩЕ загружено`. Свои ассеты мод сам распакует в `Mods\Purgatory`.
 
@@ -64,7 +64,7 @@
 
 Раздел нужен, только если ты сам правишь код. Для игры просто скачай готовый `Purgatory.dll` из раздела [Releases](https://github.com/StrelokOfficial/Purgatory/releases).
 
-Понадобятся .NET 6 SDK и установленная The Long Dark с MelonLoader 0.7.4. В папке проекта выполни в PowerShell:
+Понадобятся .NET 6 SDK и установленная The Long Dark с MelonLoader 0.7.5. В папке проекта выполни в PowerShell:
 
 ```powershell
 dotnet build src/Purgatory -c Release -p:TLDDir="C:\путь\к\TheLongDark\"
@@ -82,4 +82,4 @@ dotnet build src/Purgatory -c Release -p:TLDDir="C:\путь\к\TheLongDark\"
 - `Directory.Build.props` — общие настройки сборки: путь к игре по умолчанию, `net6.0`.
 - `.gitignore` — что git не берёт в репозиторий: папки сборки `bin/`, `obj/`, настройки Visual Studio `.vs/` и `*.user`.
 
-Готовая `Purgatory.dll` лежит не в репозитории, а в разделе [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.0`. В публичном репозитории только исходники и README: ни DLL, ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.
+Готовая `Purgatory.dll` лежит не в репозитории, а в разделе [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — файл прикреплён к релизу `v0.1.1`. В публичном репозитории только исходники и README: ни DLL, ни сборок игры, ни её ассетов, ни логов, ни заметок разработки.

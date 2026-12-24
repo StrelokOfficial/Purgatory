@@ -55,8 +55,8 @@ New recipes are added to the game (available on all difficulties):
 
 ## Installation
 
-1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.4** (IL2CPP) installed for The Long Dark.
-2. Download the ready-made `Purgatory.dll` from the [Releases](https://github.com/StrelokOfficial/Purgatory/releases) section — the file is attached to release `v0.1.0` (under “Assets”).
+1. Requires [MelonLoader](https://melonwiki.xyz/) **0.7.5** (IL2CPP) installed for The Long Dark.
+2. Download the ready-made `Purgatory.dll` from the [Releases](https://github.com/StrelokOfficial/Purgatory/releases) section — the file is attached to release `v0.1.1` (under “Assets”).
 3. Put the file into the `Mods` folder inside the game folder (the game must be closed).
 4. Launch the game. `MelonLoader/Latest.log` should contain the line `ЧИСТИЛИЩЕ загружено` (the log message is in Russian). The mod unpacks its own assets into `Mods\Purgatory` by itself.
 
@@ -64,7 +64,7 @@ New recipes are added to the game (available on all difficulties):
 
 This section is only needed if you modify the code yourself. To play, just download the ready-made `Purgatory.dll` from the [Releases](https://github.com/StrelokOfficial/Purgatory/releases) section.
 
-You will need the .NET 6 SDK and The Long Dark installed with MelonLoader 0.7.4. In the project folder, run in PowerShell:
+You will need the .NET 6 SDK and The Long Dark installed with MelonLoader 0.7.5. In the project folder, run in PowerShell:
 
 ```powershell
 dotnet build src/Purgatory -c Release -p:TLDDir="C:\path\to\TheLongDark\"
@@ -82,4 +82,4 @@ The build also embeds the mod's assets into the dll: a Unity bundle of the items
 - `Directory.Build.props` — shared build settings: default game path, `net6.0`.
 - `.gitignore` — what git does not put into the repository: build folders `bin/`, `obj/`, Visual Studio settings `.vs/` and `*.user`.
 
-The ready-made `Purgatory.dll` is not stored in the repository; download it from [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — the file is attached to release `v0.1.0`. The public repository contains only source code and READMEs: no DLL, no game assemblies, no game assets, no logs, no development notes.
+The ready-made `Purgatory.dll` is not stored in the repository; download it from [Releases](https://github.com/StrelokOfficial/Purgatory/releases) — the file is attached to release `v0.1.1`. The public repository contains only source code and READMEs: no DLL, no game assemblies, no game assets, no logs, no development notes.

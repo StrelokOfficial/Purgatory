@@ -7,7 +7,7 @@ using MelonLoader;
 using MelonLoader.Utils;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(Purgatory.PurgatoryMod), "Purgatory", "0.1.0", "STRELOK")]
+[assembly: MelonInfo(typeof(Purgatory.PurgatoryMod), "Purgatory", "0.1.1", "STRELOK")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 
 namespace Purgatory;

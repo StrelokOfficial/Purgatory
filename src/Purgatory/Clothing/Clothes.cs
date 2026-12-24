@@ -155,7 +155,9 @@ static class Clothes
             SetInspect = true, InspectAngles = new Vector3(180f, 270f, -180f), InspectOffset = Vector3.zero, InspectScale = 0.6f,
             Warmth = 1.5f, Wind = 0.5f, Water = 0.10f, Toughness = 1f, Sprint = 1f, WeightKg = 0.5f, MaxHp = 75f,
             DailyDecay = 0.1f, FreezePerHour = 40f, DryPerHour = 33f, DryNoFirePerHour = 15f, DecayInside = 0.25f, DecayOutside = 1f,
-            RepairMinutes = 90, RepairPercent = 55, HarvestMinutes = 40, HarvestUnits = new[] { 2 },
+            RepairMinutes = 90, RepairPercent = 55, HarvestMinutes = 40,
+            RepairGear = new[] { new Req("GEAR_Cloth", 1), new Req("GEAR_PtarmiganFeathers", 2) },
+            HarvestGear = new[] { new Req("GEAR_Cloth", 2), new Req("GEAR_PtarmiganFeathers", 2) },
             CraftMinutes = 480, CraftReq = new[] { new Req("GEAR_Cloth", 8), new Req("GEAR_PtarmiganFeathers", 10) },
         },
         // Ватники: слот кальсон, донор — термобельё.
@@ -168,7 +170,9 @@ static class Clothes
             SetInspect = true, InspectAngles = new Vector3(0f, -90f, 0f), InspectOffset = Vector3.zero, InspectScale = 0.156f,
             Warmth = 1.5f, Wind = 0.5f, Water = 0.20f, Toughness = 1f, Sprint = 1f, WeightKg = 0.75f, MaxHp = 100f,
             DailyDecay = 0.1f, FreezePerHour = 40f, DryPerHour = 50f, DryNoFirePerHour = 25f, DecayInside = 0.25f, DecayOutside = 1f,
-            RepairMinutes = 120, RepairPercent = 30, HarvestMinutes = 60, HarvestUnits = new[] { 3 },
+            RepairMinutes = 120, RepairPercent = 30, HarvestMinutes = 60,
+            RepairGear = new[] { new Req("GEAR_Cloth", 1), new Req("GEAR_PtarmiganFeathers", 2) },
+            HarvestGear = new[] { new Req("GEAR_Cloth", 3), new Req("GEAR_PtarmiganFeathers", 7) },
             CraftMinutes = 720, CraftReq = new[] { new Req("GEAR_Cloth", 16), new Req("GEAR_PtarmiganFeathers", 20) },
         },
         // Самодельная рубаха: слот кофт и футболок, донор чисел прочности и намокания — сорочка (Cotton Shirt),
@@ -184,7 +188,7 @@ static class Clothes
             Doll = "pd_ImprovisedShirt", DollMask = "pd_ImprovisedShirt_M_blend",
             RatesFromDonor = true,
             Warmth = 0.5f, Wind = 0.5f, Water = 0f, Toughness = 0.5f, Sprint = 0f, WeightKg = 0.25f, MaxHp = 75f,
-            RepairMinutes = 30, RepairPercent = 40, HarvestMinutes = 10,
+            RepairMinutes = 60, RepairPercent = 40, HarvestMinutes = 10,
             RepairGear = new[] { new Req("GEAR_Cloth", 1) },
             HarvestGear = new[] { new Req("GEAR_Cloth", 4) },
             CraftMinutes = 360, CraftReq = new[] { new Req("GEAR_Cloth", 12) },
@@ -201,7 +205,9 @@ static class Clothes
             InspectAnglesFix = new Vector3(0f, 268f, 0f),
             Warmth = 1.5f, Wind = 2f, Water = 0.10f, Toughness = 1f, Sprint = 2f, WeightKg = 1f, MaxHp = 150f,
             DailyDecay = 0.1f, FreezePerHour = 40f, DryPerHour = 50f, DryNoFirePerHour = 25f, DecayInside = 0.25f, DecayOutside = 1f,
-            RepairMinutes = 180, RepairPercent = 30, HarvestMinutes = 90, HarvestUnits = new[] { 4 },
+            RepairMinutes = 180, RepairPercent = 30, HarvestMinutes = 90,
+            RepairGear = new[] { new Req("GEAR_Cloth", 2), new Req("GEAR_PtarmiganFeathers", 3) },
+            HarvestGear = new[] { new Req("GEAR_Cloth", 4), new Req("GEAR_PtarmiganFeathers", 10) },
             CraftMinutes = 960, CraftReq = new[] { new Req("GEAR_Cloth", 24), new Req("GEAR_PtarmiganFeathers", 30) },
         },
         // Пуховые рукавицы: слот рук, донор — шерстяные варежки (по таблице).
@@ -213,7 +219,9 @@ static class Clothes
             Doll = "pd_ImprovisedInsulatedMittens", DollMask = "pd_ImprovisedInsulatedMittens_M_blend",
             Warmth = 1.5f, Wind = 0.5f, Water = 0.10f, Toughness = 1f, Sprint = 2f, WeightKg = 0.25f, MaxHp = 100f,
             DailyDecay = 0.1f, FreezePerHour = 40f, DryPerHour = 33f, DryNoFirePerHour = 15f, DecayInside = 0.25f, DecayOutside = 1f,
-            RepairMinutes = 90, RepairPercent = 50, HarvestMinutes = 20, HarvestUnits = new[] { 2 },
+            RepairMinutes = 90, RepairPercent = 50, HarvestMinutes = 20,
+            RepairGear = new[] { new Req("GEAR_Cloth", 1), new Req("GEAR_PtarmiganFeathers", 2) },
+            HarvestGear = new[] { new Req("GEAR_Cloth", 2), new Req("GEAR_PtarmiganFeathers", 4) },
             CraftMinutes = 240, CraftReq = new[] { new Req("GEAR_Cloth", 4), new Req("GEAR_PtarmiganFeathers", 8) },
         },
         // Пуховый подшлемник: слот головы, донор — шерстяная шапка (Wool Toque): носить можно и в нижний,
@@ -227,7 +235,7 @@ static class Clothes
             Doll = "pd_ImprovisedInsulatedHat", DollMask = "pd_ImprovisedInsulatedHat_M_blend",
             RatesFromDonor = true, InspectAnglesFix = new Vector3(0f, 180f, 0f), InspectScaleFix = 0.54f,
             Warmth = 1.5f, Wind = 1f, Water = 0.10f, Toughness = 1f, Sprint = 0f, WeightKg = 0.25f, MaxHp = 80f,
-            RepairMinutes = 30, RepairPercent = 50, HarvestMinutes = 20,
+            RepairMinutes = 60, RepairPercent = 50, HarvestMinutes = 20,
             RepairGear = new[] { new Req("GEAR_Cloth", 1), new Req("GEAR_PtarmiganFeathers", 1) },
             HarvestGear = new[] { new Req("GEAR_Cloth", 2), new Req("GEAR_PtarmiganFeathers", 3) },
             CraftMinutes = 180, CraftReq = new[] { new Req("GEAR_Cloth", 4), new Req("GEAR_PtarmiganFeathers", 6) },
@@ -522,7 +530,7 @@ static class Clothes
     }
 
     /// <summary>Ремонт: как у донора, время и процент из таблицы. Свой набор материалов (RepairGear) — если таблица
-    /// даёт не донорский (у подшлемника к тряпке добавлен пух).</summary>
+    /// даёт не донорский (пуховым вещам нужен ещё пух).</summary>
     static void MakeRepairable(Spec s, GameObject go, Repairable dRp, GearItem gi)
     {
         var rp = go.AddComponent<Repairable>();
@@ -535,6 +543,10 @@ static class Clothes
             rp.m_RequiredGear = gear;
             rp.m_RequiredGearUnits = units;
         }
+        var req = new List<string>();
+        for (int i = 0; i < rp.m_RequiredGear.Length && i < rp.m_RequiredGearUnits.Length; i++)
+            req.Add($"{rp.m_RequiredGear[i]?.name} x{rp.m_RequiredGearUnits[i]}");
+        Log.Msg($"PUR {s.Key}: ремонт — {string.Join(", ", req)}");
     }
 
     /// <summary>Разборка: сколько единиц и сколько минут. Свой набор (HarvestGear) — как в таблице.</summary>
@@ -550,6 +562,10 @@ static class Clothes
         else if (s.HarvestUnits != null) hv.m_YieldGearUnits = new Il2CppArray.Il2CppStructArray<int>(s.HarvestUnits);
         hv.m_DurationMinutes = s.HarvestMinutes;
         gi.m_Harvest = hv;
+        var res = new List<string>();
+        for (int i = 0; i < hv.m_YieldGear.Length && i < hv.m_YieldGearUnits.Length; i++)
+            res.Add($"{hv.m_YieldGear[i]?.name} x{hv.m_YieldGearUnits[i]}");
+        Log.Msg($"PUR {s.Key}: разборка — {string.Join(", ", res)}");
     }
 
     /// <summary>Свой список материалов: вещи по ключам GEAR_… и их количества. false — списка нет (брать донорский)

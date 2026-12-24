@@ -123,4 +123,31 @@ static class RuinedHouses
         }
         static void Postfix(RandomSpawnObject __instance) => Process(__instance);
     }
+
+    /// <summary>На типе Interloper игра сама выключает два целых дома в CoastalRegion (`DisableObjectForXPMode`,
+    /// режимы 9 и 18): LakeCabinD и FishingCabinD — их интерьеры грузятся из `m_SceneToLoad` у
+    /// `Art/Structure_Group/.../STRSPAWN_LakeCabinD_Prefab`. Сгоревшие копии в `Nightmare_burnt` наше правило
+    /// гасит, поэтому без возврата целых на их месте остаётся пусто (STRELOK, 24.12: «исчезли полностью»).</summary>
+    static bool KeepWholeCabin(DisableObjectForXPMode d)
+    {
+        if (d == null || !InMode) return false;
+        var go = d.gameObject;
+        if (go == null || go.name != "STRSPAWN_LakeCabinD_Prefab") return false;
+        var scene = go.scene.name;
+        if (string.IsNullOrEmpty(scene) || !scene.StartsWith("CoastalRegion", StringComparison.Ordinal)) return false;
+        var path = PathOf(d.transform);
+        LogOnce("whole:" + path, $"PUR руины: {path} — целый дом оставлен включённым (на Interloper его прячет DisableObjectForXPMode)");
+        return true;
+    }
+
+    [HarmonyPatch(typeof(DisableObjectForXPMode), nameof(DisableObjectForXPMode.ShouldDisableForCurrentMode))]
+    static class KeepCabins
+    {
+        static bool Prefix(DisableObjectForXPMode __instance, ref bool __result)
+        {
+            if (!KeepWholeCabin(__instance)) return true;
+            __result = false;
+            return false;
+        }
+    }
 }
