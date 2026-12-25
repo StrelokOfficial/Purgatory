@@ -2,11 +2,11 @@
 
 [Русский](README_RUS.md) | **English**
 
-> **Auto-updates:** this mod can update itself through the [STRELOKmodsAutoUpdater](https://github.com/StrelokOfficial/STRELOKmodsAutoUpdater) plugin. Install the plugin once into the `Plugins` folder (not `Mods`); on every game launch it checks fresh GitHub releases of STRELOK mods and replaces the installed dll with the new one, keeping the old version as a backup. See the plugin README for installation and details.
-
 Hardcore mod for **The Long Dark** (MelonLoader, IL2CPP). Author: STRELOK.
 
 The mod adds a new difficulty level to the game — «ЧИСТИЛИЩЕ» (PURGATORY).
+
+> **Auto-updates:** this mod can update itself through the [STRELOKmodsAutoUpdater](https://github.com/StrelokOfficial/STRELOKmodsAutoUpdater) plugin. Install the plugin once into the `Plugins` folder (not `Mods`); on every game launch it checks fresh GitHub releases of STRELOK mods and replaces the installed dll with the new one, keeping the old version as a backup. See the plugin README for installation and details.
 
 ## Features
 
