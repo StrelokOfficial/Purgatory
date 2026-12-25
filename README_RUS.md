@@ -2,6 +2,8 @@
 
 **Русский** | [English](README_EN.md)
 
+> **Автообновление:** этот мод умеет сам обновляться через плагин [STRELOKmodsAutoUpdater](https://github.com/StrelokOfficial/STRELOKmodsAutoUpdater). Плагин один раз кладут в папку `Plugins` (не `Mods`): при каждом запуске игры он проверяет свежие GitHub-релизы модов STRELOK и заменяет установленную dll новой, сохраняя старую версию в бэкап. Установка и подробности — в README плагина.
+
 Хардкорный мод для **The Long Dark** (MelonLoader, IL2CPP). Автор — STRELOK.
 
 Мод добавляет в игру новый уровень сложности «ЧИСТИЛИЩЕ».
